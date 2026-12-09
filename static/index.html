@@ -1,1 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b36">
+  <meta name="description" content="A local coordinator workspace for the fictional Harbor Helpers volunteer organization.">
+  <title>Harbor Helpers · Volunteer requests</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Harbor Helpers home">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="currentColor"/><path d="M11 11v16m16-16v16M11 19h16m-9-8h2m-1 14v4" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span>Harbor Helpers<span class="brand-subtitle">Volunteer coordination</span></span>
+      </a>
+      <div class="header-context"><span class="demo-badge">Local demo</span><span class="workspace-label">Coordinator workspace</span></div>
+    </div>
+  </header>
 
+  <main id="main" class="workspace">
+    <div class="page-intro">
+      <div><p class="eyebrow">A little help, thoughtfully organized</p><h1>Make room for helping hands.</h1><p class="intro-copy">Record a request, review availability, and confirm a place.</p></div>
+      <div class="fiction-note"><span class="note-mark" aria-hidden="true">i</span><span>Fictional organization.<br>Use invented volunteer labels only.</span></div>
+    </div>
+
+    <section class="shift-section" aria-labelledby="shift-heading">
+      <div class="section-heading"><h2 id="shift-heading">Shift availability</h2><p>Two places per shift · only confirmations reserve a place</p></div>
+      <div id="shift-cards" class="shift-grid" aria-live="polite"><p class="loading-copy">Loading saved shift availability…</p></div>
+    </section>
+
+    <div id="connection-error" class="notice notice-error" role="alert" hidden></div>
+
+    <div class="workspace-grid">
+      <aside class="intake-column">
+        <section class="panel intake-panel" aria-labelledby="intake-heading">
+          <div class="panel-heading"><span class="small-eyebrow">Coordinator-assisted intake</span><h2 id="intake-heading">Add a request</h2><p>Enter a request received in person.</p></div>
+          <form id="request-form">
+            <div class="field"><label for="volunteer-label">Volunteer label</label><input id="volunteer-label" name="volunteer_label" type="text" placeholder="e.g. Demo Alex" required autocomplete="off" aria-describedby="label-help"><p id="label-help" class="field-help">An invented label, 1–40 characters. No contact details.</p></div>
+            <div class="field"><label for="shift-select">Requested shift</label><div class="select-wrap"><select id="shift-select" name="shift_id" required disabled><option value="">Loading shifts…</option></select></div></div>
+            <button id="save-request" class="button button-primary button-full" type="submit" disabled>Save request</button>
+            <div id="form-notice" class="notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+          </form>
+          <div class="pending-explainer"><span class="tiny-dot" aria-hidden="true"></span><p>Every new request starts as <strong>Pending review</strong>. It reserves no place and promises no waitlist position.</p></div>
+        </section>
+
+        <section id="receipt-panel" class="panel receipt-panel" aria-labelledby="receipt-heading" hidden tabindex="-1">
+          <div class="receipt-top"><span class="small-eyebrow">Saved request</span><span class="saved-label">Receipt</span></div>
+          <h2 id="receipt-heading">Request details</h2>
+          <div id="receipt-content"></div>
+        </section>
+      </aside>
+
+      <section class="panel queue-panel" aria-labelledby="queue-heading">
+        <div class="queue-heading"><div><span class="small-eyebrow">One queue, one clear decision</span><h2 id="queue-heading">Volunteer requests <span id="request-total" class="count-badge">0</span></h2></div><span id="pending-total" class="queue-meta">Loading…</span></div>
+        <div id="queue-notice" class="notice queue-notice" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        <div id="request-list" class="request-list"><p class="loading-copy queue-loading">Loading saved requests…</p></div>
+        <div class="queue-footer"><span class="storage-mark" aria-hidden="true"></span><p>Requests and decisions are saved on this computer. Confirmed and Declined decisions are final in this demo.</p></div>
+      </section>
+    </div>
+    <footer class="page-footer"><span>Harbor Helpers <span aria-hidden="true">/</span> Customer Studio</span><span>Three synthetic shifts. One manageable workflow.</span></footer>
+    <noscript><p class="notice notice-error">JavaScript is needed to enter and review requests in this demo.</p></noscript>
+  </main>
+</body>
+</html>
