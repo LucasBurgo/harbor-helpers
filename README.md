@@ -54,7 +54,7 @@ Reviewers should also try invalid labels, unknown shifts through the API, declin
 python -m unittest discover -s tests -v
 ```
 
-Tests use their own temporary data. The December 9, 2026 run passed all **14 tests**, including an actual server stop/restart and concurrent capacity decisions. Test and browser results are recorded in the [project record](docs/PROJECT-RECORD.md#actual-check-evidence). A test result establishes only the behavior that was checked; it does not establish a real human review or customer acceptance.
+Tests use their own temporary data. The December 9, 2026 post-fix run passed all **14 tests** in **3.109 seconds**, including an actual server stop/restart and concurrent capacity decisions; JavaScript syntax verification also passed. [AI-assisted review](docs/PEER-REVIEW.md) found two frontend feedback-consistency issues, which were corrected in [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84) and verified by an actual same-task browser retry. [Issue #1 is closed as Done](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833). Full test and browser evidence is in the [project record](docs/PROJECT-RECORD.md#actual-check-evidence).
 
 ## Design and code map
 
@@ -63,6 +63,7 @@ Tests use their own temporary data. The December 9, 2026 run passed all **14 tes
 - `tests/`: repeatable checks for the stored workflow and HTTP behavior.
 - `customer-kit/CUSTOMER-NOTES.md`: the single customer-scope record.
 - `docs/PROJECT-RECORD.md`: proposed stories, architecture, checkpoint evidence, and remaining work.
+- `docs/PEER-REVIEW.md`: actual AI-assisted review method, issue #1, baseline observations, and fix/retry status.
 - `docs/PORTFOLIO-ARTICLE-DRAFT.md`: a draft to personalize with actual contributions and peer-review links.
 
 The proposed design keeps status decisions in one workflow boundary rather than scattering them across buttons. A stored confirmation operation checks that a request is still pending and capacity remains before changing it. SQLite transactions serialize competing changes; counts come from stored Confirmed records. See the project record for the comparison with a simpler UI-only approach and actual verification evidence.
@@ -75,6 +76,6 @@ Shift creation, calendars, cancellation/reopening, email, reminders, payments, r
 
 ## Evidence and authorship
 
-The user selected Harbor Helpers and authorized the proposed local demo. The stack, architecture, implementation, and documentation are AI-assisted work for the team to inspect and explain. Each student must record what they actually designed, changed, reviewed, or tested. Team membership, individual ownership, a real peer's GitHub issue, the team's change, the peer's retry, and simulated final acceptance remain pending until supported by actual evidence. This package does not submit to Canvas or create a peer review.
+The user selected Harbor Helpers and authorized the proposed local demo. The stack, architecture, implementation, and documentation are AI-assisted work for the team to inspect and explain. Each student must record what they actually designed, changed, reviewed, or tested. The [AI-assisted review issue/fix/retry loop is completed](docs/PEER-REVIEW.md#accepted-fix-and-retry-record), with actual browser and restart evidence and issue #1 closed as Done. [The review record](docs/PEER-REVIEW.md#method-and-attribution) labels AI execution and the project owner's reported course permission and partner consent. Team membership, individual ownership, teammate cross-review, and simulated final acceptance remain Pending. No Canvas submission has been made by this package.
 
 Source: the course's [Harbor Helpers scenario](https://keithwilliams.org/is218-studio/kits/fde-customer/scenarios/volunteer-coordination.md) and [Group Customer Studio brief](https://keithwilliams.org/is218-studio/projects/group.html).
