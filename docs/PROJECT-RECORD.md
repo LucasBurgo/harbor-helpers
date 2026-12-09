@@ -2,7 +2,7 @@
 
 This is the evolving record for a local, fictional volunteer-coordination application. The prepared scenario is a simulation; it is not an interview with a real organization. [Customer notes](../customer-kit/CUSTOMER-NOTES.md) are the single authority for scope decisions and the customer conversation.
 
-Shared code repository: [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers). It is private; teammates, a peer reviewer, and the instructor need repository access before they can open these links.
+Shared code repository: [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers). It is public, so teammates, peer reviewers, the instructor, and anyone else can read and review the code. Teammates need collaborator write access to push changes; actual team ownership and contributions remain Pending.
 
 ## Problem and scope
 
@@ -152,4 +152,4 @@ Do not fill this table with a simulated classmate, invented issue, or AI-generat
 
 The assistant read the prepared scenario and proposed the local Python/SQLite design, implementation, tests, interface, and handoff materials. Students should inspect and run the work, make their own design/revision decisions, and explain those decisions using actual code and evidence.
 
-Pending: team members and repository access for collaborators, team-authored scope rationale, agreed stories, individual ownership, human cross-review, real peer issue/change/retry, and simulated final acceptance. Preserve the agreed scope during finishing; do not silently introduce later scenario changes.
+Pending: team members and collaborator write access, team-authored scope rationale, agreed stories, individual ownership, human cross-review, real peer issue/change/retry, and simulated final acceptance. Preserve the agreed scope during finishing; do not silently introduce later scenario changes.

@@ -23,8 +23,8 @@ Do not claim AI-generated code as work you personally authored. Describe how you
 
 ## Evidence and improvement
 
-- **Working app / setup:** [Local demo setup instructions](https://github.com/LucasBurgo/harbor-helpers#run-the-application). Repository access is required while the repository is private.
-- **Code:** [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers).
+- **Working app / setup:** [Local demo setup instructions](https://github.com/LucasBurgo/harbor-helpers#run-the-application), readable in the public repository. The application runs locally; it is not publicly deployed.
+- **Code:** [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers), public for anyone to read and review. Teammates need collaborator write access to push changes; personal contributions must still be recorded above.
 - **Technical checks:** [recorded test results, full-capacity rejection, and restart evidence](PROJECT-RECORD.md#actual-check-evidence). Add links to evidence retained in your team's repository when publishing.
 - **Real peer's issue:** [GitHub issue URL and their observed difficulty].
 - **Our useful change:** [what changed and code/PR link].
