@@ -1,0 +1,65 @@
+{
+  "check_date": "2026-12-09",
+  "kind": "Technical browser QA with synthetic data; not human peer review",
+  "source": "GET /api/state after browser actions",
+  "state": {
+    "shifts": [
+      {
+        "id": "pantry-packing",
+        "label": "Pantry packing",
+        "capacity": 2,
+        "confirmed_count": 2
+      },
+      {
+        "id": "park-cleanup",
+        "label": "Park cleanup",
+        "capacity": 2,
+        "confirmed_count": 0
+      },
+      {
+        "id": "donation-sorting",
+        "label": "Donation sorting",
+        "capacity": 2,
+        "confirmed_count": 0
+      }
+    ],
+    "requests": [
+      {
+        "id": "HH-D7AEB851F863",
+        "volunteer_label": "Demo Avery",
+        "shift_id": "pantry-packing",
+        "status": "Confirmed",
+        "created_order": 1,
+        "created_at": "2026-12-09T05:17:42+00:00",
+        "shift_label": "Pantry packing"
+      },
+      {
+        "id": "HH-65AE78995FC2",
+        "volunteer_label": "Demo Casey",
+        "shift_id": "pantry-packing",
+        "status": "Confirmed",
+        "created_order": 2,
+        "created_at": "2026-12-09T05:17:57+00:00",
+        "shift_label": "Pantry packing"
+      },
+      {
+        "id": "HH-FC553BA7FF93",
+        "volunteer_label": "Demo Jordan",
+        "shift_id": "pantry-packing",
+        "status": "Pending review",
+        "created_order": 3,
+        "created_at": "2026-12-09T05:17:57+00:00",
+        "shift_label": "Pantry packing"
+      },
+      {
+        "id": "HH-66868E4211CB",
+        "volunteer_label": "Demo Morgan",
+        "shift_id": "park-cleanup",
+        "status": "Declined",
+        "created_order": 4,
+        "created_at": "2026-12-09T05:19:15+00:00",
+        "shift_label": "Park cleanup"
+      }
+    ]
+  }
+}
