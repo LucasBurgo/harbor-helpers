@@ -175,12 +175,15 @@
   }
 
   async function decide(id, decision) {
-    if (deciding.has(id)) return;
+    if (!ready || deciding.has(id)) return;
     const request = snapshot.requests.find((record) => record.id === id);
     if (!request || request.status !== pending) return;
+    selectedReceiptId = id;
     deciding.add(id);
+    showNotice("form-notice", "");
     showNotice("queue-notice", "");
     renderQueue();
+    renderReceipt();
     let decisionSaved = false;
     try {
       const data = await api(`/api/requests/${encodeURIComponent(id)}/decision`, { method: "POST", body: JSON.stringify({ decision }) });
@@ -192,7 +195,7 @@
       ready = false;
       updateForm();
       renderQueue();
-      showNotice("queue-notice", decisionSaved ? "The decision was saved, but the workspace could not refresh. Reload to see the saved result." : error.message, true);
+      showNotice("queue-notice", decisionSaved ? "The decision was saved, but the workspace could not refresh. Reload to see the saved result." : `${request.volunteer_label} · ${request.shift_label}: ${error.message}`, true);
       try { await refresh(); }
       catch {
         ready = false;
