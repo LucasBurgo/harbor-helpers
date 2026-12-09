@@ -73,18 +73,18 @@ Suggested slices are planning aids. Fill names and responsibilities only after r
 - App/setup: [README](../README.md#run-the-application).
 - Relevant implementation: [server.py](../server.py), [interface](../static/index.html).
 - Actual checks: [check evidence](#actual-check-evidence).
-- Real classmate observations / GitHub issue: **Pending.**
+- AI-assisted review completed: [issue #1](https://github.com/LucasBurgo/harbor-helpers/issues/1), [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84), and [verified retry/closure](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833). [Method and evidence](PEER-REVIEW.md) identify AI execution and owner-reported permission/consent.
 - Each teammate's actual contribution: **Pending.**
 - What changed: the AI-assisted intake, stored queue, receipt, and validation were implemented.
 - What checked: automated intake/duplicate/persistence checks passed; browser checks confirmed the saved receipt and usable invalid-label feedback. [Actual evidence](#actual-check-evidence).
-- What's next: team members inspect the implementation, record their own work, and give the task to a real classmate.
+- What's next: team members inspect the implementation and completed review evidence, record their own work, and explain what they kept or changed.
 
 ## Integrated Build
 
-- Demonstrated on December 9, 2026: the stored queue, decisions, capacity counts, and saved receipt agree. Two Pantry packing requests were confirmed; a third confirmation was rejected while the count remained 2/2 and the request remained Pending review. A declined Park cleanup request left that shift at 0/2.
+- Initial checks on December 9, 2026 demonstrated correct stored decisions and capacity: two Pantry packing requests were confirmed; a third confirmation was rejected while the count remained 2/2 and the request remained Pending review. A declined Park cleanup request left that shift at 0/2. Subsequent [AI-assisted review](PEER-REVIEW.md) found two visible notice/receipt consistency issues on baseline `f3aa619`; [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84) corrected both in the executed same-task retry.
 - Actual checks: [check evidence](#actual-check-evidence).
 - Simulated customer change: **Not introduced.** New scope is not part of this implementation; follow the kit's staged conversation and finishing-week boundary.
-- Teammate review and real peer observations: **Pending.**
+- Teammate cross-review: **Pending.** The separate AI-assisted review loop is completed in [issue #1](https://github.com/LucasBurgo/harbor-helpers/issues/1), with a linked fix and [verified same-task retry](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833).
 - What changed: the AI-assisted decision workflow, transactional capacity boundary, and stored outcome were integrated with the interface.
 - What checked: 14 automated tests passed, including terminal/direct actions, concurrent confirmations, and actual process restart; the normal and rejected paths were also tried in the browser. [Actual evidence](#actual-check-evidence).
 - What's next: teammates cross-review the code and explain their actual decisions. Keep new scope frozen and complete the separate customer conversation without claiming acceptance in advance.
@@ -92,13 +92,13 @@ Suggested slices are planning aids. Fill names and responsibilities only after r
 ## Improve and Hand Off
 
 - Setup and one repeatable task: [README demo walkthrough](../README.md#demonstrate-the-important-behavior).
-- Real peer's GitHub issue: **Pending.**
-- Team's useful fix/decision and code link: **Pending.**
-- Same peer's retry and observed result: **Pending.**
+- AI-assisted review issue: [#1](https://github.com/LucasBurgo/harbor-helpers/issues/1), closed as Done after the verified retry; [execution method and baseline findings](PEER-REVIEW.md).
+- Useful fix: [commit `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84) clears stale intake feedback and keeps the saved receipt on the acted-on request, including rejected decisions.
+- Same-task retry: actually executed by the AI assistant on the fixed revision. Cedar's confirmation cleared the stale notice; Brook's full-capacity rejection displayed Brook's Pending review receipt and retained 2/2 capacity. [Observed retry and closure](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833).
 - Simulated customer acceptance conversation: **Pending**, separate from real peer review and technical checks.
 - Each teammate's actual contribution and cross-review: **Pending.**
-- Handoff preparation completed: local launchers, setup instructions, a repeatable peer task, checkpoint sections, and a portfolio draft are included. Browser inspection covered desktop and narrow layouts, saved receipts, and keyboard submission. These were AI engineering checks, not a real peer session.
-- Next actual task: have a real classmate follow the setup and task below without coaching, record their GitHub issue, make a useful change, and ask the same person to retry.
+- Handoff preparation completed: local launchers, setup instructions, a repeatable review task, checkpoint sections, and a portfolio draft are included. Initial AI engineering checks covered desktop and narrow layouts, saved receipts, and keyboard submission; the later AI-assisted review surfaced the feedback issues recorded in issue #1.
+- Completed handoff check: the AI assistant stopped/relaunched the server with the same review database; the full API state response was identical, browser reload preserved the same IDs/statuses, and keyboard retry of Brook's confirmation remained consistent. Next: team members record their own contributions and complete the separate simulated customer acceptance conversation.
 - Remaining limits: trusted local coordinator only; fictional records; no public volunteer intake, cancellations, scheduling, or external messages.
 
 ## Actual check evidence
@@ -128,28 +128,26 @@ The [saved API state snapshot](DEMO-CHECK-SNAPSHOT.json) retains the four fictio
 | Two confirmations and rejected third confirmation | Automated and browser checks passed. Jordan's third confirmation was rejected; the request remained Pending review and Pantry packing remained at 2/2. |
 | Direct/repeated/concurrent action protection | Automated checks passed, including direct and terminal actions. Eight parallel confirmations produced exactly two Confirmed records and six rejections. |
 | Store and real server restart survival | Store reload and actual HTTP server terminate/restart checks passed using the same database. Browser reload after creating Avery preserved the request. |
-| Receipt/detail and queue consistency | HTTP checks passed. In the browser, activating View saved request with Enter opened the matching Pending review receipt; Morgan's receipt reflected the saved Declined state. |
+| Receipt/detail and queue consistency | Initial receipt checks passed; the later review exposed stale intake feedback and another request's receipt after rejection. Fix `009f54b` was verified by repeating the same task: Cedar's stale notice cleared, and rejected Brook displayed Brook's Pending review receipt with capacity still 2/2. |
 | Browser keyboard, narrow layout, and usable errors | Keyboard receipt access and Enter submission checked. Viewport widths 320, 390, and 1280 had document scroll widths 305, 375, and 1265 respectively, with no horizontal overflow. Desktop 1280 and mobile 320 screenshots were visually inspected. Browser console showed no errors. |
 
-No human review or simulated final acceptance has been completed. These results establish the observed local-demo behavior; they do not certify a public deployment or fill the pending student-contribution fields.
+The later independent AI review-agent run on baseline `f3aa619` also passed all 14 tests, exit code 0, in **3.232 seconds**. The executed browser review exposed two feedback-consistency cases outside that automated coverage. After [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84), the AI assistant executed the same task again and verified both corrections, an actual server stop/restart with identical API state, browser reload, and keyboard rejection feedback. The post-fix automated run passed all **14 tests** in **3.109 seconds**, exit code **0**; `node --check static/app.js` passed. [The review record](PEER-REVIEW.md) and [issue comment](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833) contain the completed method/findings/fix/retry chain. Student contributions and simulated final acceptance remain separate.
 
-## Real peer task and feedback record
+## AI-assisted review and retry record
 
-Give a real classmate the setup instructions and this task without coaching: **Create three invented requests for one shift, confirm two, attempt the third, and explain whether the third volunteer has a place.** Ask them to record what happened in a GitHub issue.
+Review task: **Create three invented requests for one shift, confirm two, attempt the third, and explain the requests' outcomes.** Baseline browser execution used Review Ash, Review Brook, and Review Cedar. [Full method and evidence](PEER-REVIEW.md).
 
 | Field | Actual evidence |
 | --- | --- |
-| Reviewer and session date | Pending |
-| Issue URL and observed difficulty | Pending |
-| Team decision and useful change | Pending |
-| Change/commit or pull-request link | Pending |
-| Reviewer retry of the same task | Pending |
-| Actual retry result and remaining difficulty | Pending |
-
-Do not fill this table with a simulated classmate, invented issue, or AI-generated observation.
+| Partner, executor, and date | Momo Sacko is the owner-reported consenting partner; AI assistant executed the browser task on December 9, 2026. A separate AI review agent ran checks and inspected code. |
+| Issue URL and observed difficulty | [Issue #1](https://github.com/LucasBurgo/harbor-helpers/issues/1): confirmed Cedar retained a pending/no-place intake notice; rejected Brook left Ash's confirmed receipt selected. |
+| Accepted decision and useful change | Fixed stale status feedback and selected the request whose decision was attempted. |
+| Change/commit or pull-request link | [Commit `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84). |
+| Same-task retry | AI assistant repeated Ash/Brook/Cedar on the fixed revision in a fresh local database, then stopped/restarted with that same database. |
+| Actual retry result | Cedar's notice cleared after confirmation; Brook's rejected confirmation showed Brook Pending review and 2/2 capacity. Full API state matched across restart; browser IDs/statuses and keyboard feedback remained consistent. [Verified comment and Done closure](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833). |
 
 ## AI assistance and remaining decisions
 
 The assistant read the prepared scenario and proposed the local Python/SQLite design, implementation, tests, interface, and handoff materials. Students should inspect and run the work, make their own design/revision decisions, and explain those decisions using actual code and evidence.
 
-Pending: team members and collaborator write access, team-authored scope rationale, agreed stories, individual ownership, human cross-review, real peer issue/change/retry, and simulated final acceptance. Preserve the agreed scope during finishing; do not silently introduce later scenario changes.
+The AI-assisted review issue/fix/retry loop is completed in issue #1. Pending: team members and collaborator write access; team-authored scope rationale; agreed stories; individual ownership and teammate cross-review; and simulated final acceptance. Preserve the agreed scope during finishing; do not silently introduce later scenario changes.

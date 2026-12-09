@@ -10,7 +10,7 @@ Harbor Helpers' prepared scenario describes a coordinator who needs to review vo
 
 The local demo uses coordinator-assisted intake: enter an invented volunteer label and shift, find the saved request in a queue, and confirm or decline it. Pending review reserves no place. A third confirmation for a full shift must be rejected while preserving its pending state and the confirmed count.
 
-The implementation uses a browser interface, a local Python server, and SQLite. Status and capacity decisions are handled in a central stored workflow operation, so the same rules apply to the interface and direct requests. The December 9, 2026 automated checks verified saved requests and decisions across an actual server stop/restart with the same database. All 14 tests passed; [the project record](PROJECT-RECORD.md#actual-check-evidence) separates these AI engineering checks from pending human feedback and personal contributions.
+The implementation uses a browser interface, a local Python server, and SQLite. Status and capacity decisions are handled in a central stored workflow operation, so the same rules apply to the interface and direct requests. The December 9, 2026 automated checks verified saved requests and decisions across an actual server stop/restart with the same database. All 14 tests passed; [the project record](PROJECT-RECORD.md#actual-check-evidence) separates technical checks, the subsequent AI-assisted review, and pending personal contributions.
 
 ## My contribution
 
@@ -26,11 +26,13 @@ Do not claim AI-generated code as work you personally authored. Describe how you
 - **Working app / setup:** [Local demo setup instructions](https://github.com/LucasBurgo/harbor-helpers#run-the-application), readable in the public repository. The application runs locally; it is not publicly deployed.
 - **Code:** [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers), public for anyone to read and review. Teammates need collaborator write access to push changes; personal contributions must still be recorded above.
 - **Technical checks:** [recorded test results, full-capacity rejection, and restart evidence](PROJECT-RECORD.md#actual-check-evidence). Add links to evidence retained in your team's repository when publishing.
-- **Real peer's issue:** [GitHub issue URL and their observed difficulty].
-- **Our useful change:** [what changed and code/PR link].
-- **Peer's retry:** [same task, actual result, and evidence link].
+- **AI-assisted review issue:** [#1](https://github.com/LucasBurgo/harbor-helpers/issues/1). Actual browser execution found a stale Pending review intake notice after confirming that request, and a different volunteer's Confirmed receipt remaining visible after a full-capacity rejection.
+- **Useful change:** [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84) clears stale intake feedback and selects the acted-on request's receipt even when a decision is rejected.
+- **Same-task retry:** [executed observations and issue closure](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833). The AI assistant repeated the same task: Cedar's stale notice cleared after confirmation; Brook's rejected confirmation displayed Brook Pending review with capacity still 2/2. Actual server stop/restart preserved the full API state, and the browser and keyboard retry remained consistent. [Full review record](PEER-REVIEW.md#accepted-fix-and-retry-record).
 
-The simulated customer conversation is recorded separately in `customer-kit/CUSTOMER-NOTES.md`. Its scope feedback does not replace a real classmate's review or an executed technical check.
+The browser review and same-task retry were executed by an AI assistant, and a separate AI agent inspected the baseline code and ran its automated checks. All 14 post-fix tests passed in 3.109 seconds, and JavaScript syntax verification passed. The project owner reports in-person course permission for this method and Momo Sacko's consent as the review partner; no human task execution or quotations are claimed. The AI-assisted issue/fix/retry loop is completed; personal contribution fields above still need actual student evidence. [Method and evidence](PEER-REVIEW.md).
+
+The simulated customer conversation is recorded separately in `customer-kit/CUSTOMER-NOTES.md`. Its scope feedback and final acceptance remain separate from the executed review and technical checks.
 
 ## AI help and limits
 
