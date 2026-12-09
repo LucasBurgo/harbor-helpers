@@ -3,7 +3,7 @@
 This is fictional customer practice, not a real client interview. One file per
 team. Replace Pending only after a real team decision or observed result.
 
-- Team members: Pending. Shared repository: [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers), private repository created December 9, 2026.
+- Team members: Pending. Shared repository: [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers), currently public. Anyone can read and review the code; teammates need collaborator write access to push changes. Actual ownership and contributions remain Pending.
 - Selected scenario file and customer: `scenarios/volunteer-coordination.md`; Harbor Helpers, with fictional coordinator Luis Rivera. Selected by the user in chat.
 - Current stage / next conversation: The AI-assisted local coordinator demo is implemented and technically checked; [actual evidence](../docs/PROJECT-RECORD.md#actual-check-evidence) records the December 9, 2026 results. Customer-role discovery and final acceptance have not been conducted; review scope and record real team decisions next.
 - Authoritative spec link: [Project record](../docs/PROJECT-RECORD.md).
@@ -18,7 +18,7 @@ team. Replace Pending only after a real team decision or observed result.
 - Status names, allowed transitions and what each status promises: Scenario rules are Pending review → Confirmed or Pending review → Declined. Both destination states are terminal. Only Confirmed reserves a place; each shift has capacity two. [Data/state rules](../docs/PROJECT-RECORD.md#data-and-state-rules).
 - Deferred features / synthetic-data boundary: Public volunteer intake, shift creation, calendars, cancellations/reopening, real contact information, email, reminders, payments, real opportunities, and external integrations are outside this local demo. Use only invented labels and synthetic shifts.
 - Assumptions explicitly agreed, with who agreed: User authorized the assistant's local-demo proposal. Fixture labels, architecture, and tests are assistant proposals to inspect; no further customer or team agreements are claimed.
-- Open questions: Team members/repository, team-authored rationale, agreed story wording, individual owners/reviewers, and actual peer-review partner/evidence remain Pending.
+- Open questions: Team members and collaborator write access, team-authored rationale, agreed story wording, individual owners/reviewers, and actual peer-review partner/evidence remain Pending.
 - Design/development/QA owners and cross-reviewers: Pending; [team plan](../docs/PROJECT-RECORD.md#team-ownership-and-cross-review).
 
 ## Change request: Not introduced
