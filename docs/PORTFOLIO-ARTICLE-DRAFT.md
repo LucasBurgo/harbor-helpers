@@ -1,43 +1,41 @@
-# Harbor Helpers: keeping volunteer requests and confirmed places distinct
+# Harbor Helpers: a request is not a confirmed place
 
-**Draft to personalize before publishing.** Replace bracketed fields with actual work and links. Harbor Helpers and its records are fictional; the customer comes from the IS218 simulation kit.
+Harbor Helpers is a fictional IS218 Customer Studio scenario. Our team is **Lucas Burgo and Momo Sacko**. The application is a trusted coordinator's local demo, not a live volunteer service.
 
-## The problem
+## The problem and working workflow
 
-Harbor Helpers' prepared scenario describes a coordinator who needs to review volunteer shift requests without overbooking. Each of three synthetic shifts has two places. A request must remain clearly different from a confirmed place.
+Three synthetic shifts have two places each. A coordinator enters an invented volunteer label and shift, finds the saved request in one queue, and confirms or declines it. **Pending review** awaits a decision and reserves no place; **Confirmed** allocates one place. A third confirmation at capacity must fail without changing the pending request or the count.
 
-## What we built
+The browser interface uses a local Python server and SQLite. A stored operation checks the pending state and remaining capacity before changing a request. Queue and receipt use the same saved record, and requests and decisions survive a server restart.
 
-The local demo uses coordinator-assisted intake: enter an invented volunteer label and shift, find the saved request in a queue, and confirm or decline it. Pending review reserves no place. A third confirmation for a full shift must be rejected while preserving its pending state and the confirmed count.
+## My contribution and our use of AI
 
-The implementation uses a browser interface, a local Python server, and SQLite. Status and capacity decisions are handled in a central stored workflow operation, so the same rules apply to the interface and direct requests. The December 9, 2026 automated checks verified saved requests and decisions across an actual server stop/restart with the same database. All 14 tests passed; [the project record](PROJECT-RECORD.md#actual-check-evidence) separates technical checks, the subsequent AI-assisted review, and pending personal contributions.
+I selected Harbor Helpers, authorized the coordinator-assisted local scope, coordinate the repository and team record, and requested AI-assisted finalization. Momo is my consenting AI-assisted review partner and authorized help with the record. I reported our professor's permission for AI use. These are our confirmed roles; they do not imply that either of us personally wrote the generated code or executed the recorded browser checks.
 
-## My contribution
+AI assistance proposed and implemented the Python/SQLite workflow, interface, tests, documentation and feedback fix. The browser review and same-task retry were executed by an AI assistant; a separate AI agent inspected the baseline code and ran checks. Feature-specific personal implementation, inspection and teammate cross-review details have not yet been supplied.
 
-- **I personally designed or implemented:** [specific feature or decision; code/change link].
-- **I reviewed a teammate's change:** [teammate, change link, what I checked, and finding].
-- **I tested:** [actual action, expected result, observed result, test/evidence link].
-- **A tradeoff I can explain:** [your reason for the selected scope or design and an alternative you considered].
+## A design tradeoff
 
-Do not claim AI-generated code as work you personally authored. Describe how you inspected, changed, integrated, or tested it.
+The AI recommendation was local coordinator-assisted intake rather than a separate volunteer-facing portal: it keeps one coherent stored workflow and avoids adding a hosted permission system to this version. Within that scope, the implementation puts decisions in a transactional workflow boundary instead of relying on a disabled button or browser counter. A stale display or direct request cannot bypass the stored capacity check. Eight parallel confirmation attempts in the recorded automated check allocated exactly two places.
 
-## Evidence and improvement
+That is the technical rationale and observed implementation evidence. It is not presented as a student-authored design explanation or as an experiment that implemented both alternatives. Our own inspection and explanation remain to be recorded.
 
-- **Working app / setup:** [Local demo setup instructions](https://github.com/LucasBurgo/harbor-helpers#run-the-application), readable in the public repository. The application runs locally; it is not publicly deployed.
-- **Code:** [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers), public for anyone to read and review. Teammates need collaborator write access to push changes; personal contributions must still be recorded above.
-- **Technical checks:** [recorded test results, full-capacity rejection, and restart evidence](PROJECT-RECORD.md#actual-check-evidence). Add links to evidence retained in your team's repository when publishing.
-- **AI-assisted review issue:** [#1](https://github.com/LucasBurgo/harbor-helpers/issues/1). Actual browser execution found a stale Pending review intake notice after confirming that request, and a different volunteer's Confirmed receipt remaining visible after a full-capacity rejection.
-- **Useful change:** [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84) clears stale intake feedback and selects the acted-on request's receipt even when a decision is rejected.
-- **Same-task retry:** [executed observations and issue closure](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833). The AI assistant repeated the same task: Cedar's stale notice cleared after confirmation; Brook's rejected confirmation displayed Brook Pending review with capacity still 2/2. Actual server stop/restart preserved the full API state, and the browser and keyboard retry remained consistent. [Full review record](PEER-REVIEW.md#accepted-fix-and-retry-record).
+## Review, improvement and actual evidence
 
-The browser review and same-task retry were executed by an AI assistant, and a separate AI agent inspected the baseline code and ran its automated checks. All 14 post-fix tests passed in 3.109 seconds, and JavaScript syntax verification passed. The project owner reports in-person course permission for this method and Momo Sacko's consent as the review partner; no human task execution or quotations are claimed. The AI-assisted issue/fix/retry loop is completed; personal contribution fields above still need actual student evidence. [Method and evidence](PEER-REVIEW.md).
+- **Run the app:** [local setup](https://github.com/LucasBurgo/harbor-helpers#run-the-application) and [five-minute demo](DEMO.md). The application is not publicly hosted.
+- **Code:** [LucasBurgo/harbor-helpers](https://github.com/LucasBurgo/harbor-helpers).
+- **Checks:** the December 10 finalization run passed **14 automated tests** with **Python 3.12.14** in **0.474 seconds**, plus JavaScript syntax verification. Actual Chromium checks confirmed intake/rejections, two confirmations and rejected third, decline, keyboard behavior, identical API state after a real restart, and 1280/390/320 layouts without overflow. [The project record](PROJECT-RECORD.md#actual-check-evidence) distinguishes AI execution, earlier concurrency checks and customer acceptance.
+- **Observed problem:** [issue #1](https://github.com/LucasBurgo/harbor-helpers/issues/1) records two actual AI-executed browser findings: a stale Pending review notice after confirmation, and another volunteer's Confirmed receipt remaining selected after a rejected action.
+- **Useful change:** [fix `009f54b`](https://github.com/LucasBurgo/harbor-helpers/commit/009f54b1e7203ce722d3c3089097806664e42c84) clears stale intake feedback and selects the request whose decision was attempted, including a rejected decision.
+- **Same-task retry:** [verified observations and issue closure](https://github.com/LucasBurgo/harbor-helpers/issues/1#issuecomment-7543010833) show Cedar's notice cleared, Brook's rejected confirmation displayed Brook Pending review, and capacity remained 2/2. A real server restart preserved the API state. The [review record](PEER-REVIEW.md#method-and-attribution) credits AI execution and distinguishes our reported permission/consent from human task execution.
 
-The simulated customer conversation is recorded separately in `customer-kit/CUSTOMER-NOTES.md`. Its scope feedback and final acceptance remain separate from the executed review and technical checks.
+## What the evidence shows and what remains
 
-## AI help and limits
+The review demonstrates a concrete engineering lesson: correct stored capacity rules can coexist with misleading interface feedback. Passing the baseline tests did not establish those two visible behaviors; the executed browser task exposed them and the retry checked their correction. This is a conclusion from the recorded evidence, not a claim that either teammate has already explained the code independently.
 
-An AI assistant proposed and generated the starter implementation, tests, interface, and documentation from the prepared scenario. [Explain what you verified, changed, rejected, or learned.] The demo is for one trusted coordinator on the local machine. Public deployment would require coordinator sign-in, server-side permissions, and a private queue. Scheduling, real volunteer contacts, messaging, payments, and cancellations are outside this version.
+The recorded evidence supports a local demonstration of the four implemented workflow stories. Customer discovery, team agreement on story wording, personal feature/cross-review evidence, and the simulated final acceptance conversation remain unrecorded. The [customer notes](../customer-kit/CUSTOMER-NOTES.md) keep these distinct from technical checks.
 
-## What I learned
+For finishing, the assistant recommends deferring the scenario's unagreed shift-filter change and preserving the checked core workflow. No customer-reviewed change agreement is claimed. The final customer conversation should use the actual successful path, rejected third confirmation and restart evidence.
 
-[Explain one concrete lesson using a request, code change, issue, or test you can demonstrate.]
+This version has one trusted local coordinator, synthetic data, and no public intake, accounts, calendars, cancellations, messaging, payments or real opportunities. Public deployment would require tested server-side coordinator permissions and a private queue. No real-client endorsement or full course-completion claim is made.
+

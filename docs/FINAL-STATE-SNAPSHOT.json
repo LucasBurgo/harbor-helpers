@@ -1,0 +1,60 @@
+{
+  "shifts": [
+    {
+      "id": "pantry-packing",
+      "label": "Pantry packing",
+      "capacity": 2,
+      "confirmed_count": 2
+    },
+    {
+      "id": "park-cleanup",
+      "label": "Park cleanup",
+      "capacity": 2,
+      "confirmed_count": 0
+    },
+    {
+      "id": "donation-sorting",
+      "label": "Donation sorting",
+      "capacity": 2,
+      "confirmed_count": 0
+    }
+  ],
+  "requests": [
+    {
+      "id": "HH-1F6CC11FEB00",
+      "volunteer_label": "Demo Avery",
+      "shift_id": "pantry-packing",
+      "status": "Confirmed",
+      "created_order": 1,
+      "created_at": "2026-12-11T01:40:18+00:00",
+      "shift_label": "Pantry packing"
+    },
+    {
+      "id": "HH-B92E1894CEB2",
+      "volunteer_label": "Demo Casey",
+      "shift_id": "pantry-packing",
+      "status": "Confirmed",
+      "created_order": 2,
+      "created_at": "2026-12-11T01:40:18+00:00",
+      "shift_label": "Pantry packing"
+    },
+    {
+      "id": "HH-F5F6728ADBD3",
+      "volunteer_label": "Demo Jordan",
+      "shift_id": "pantry-packing",
+      "status": "Pending review",
+      "created_order": 3,
+      "created_at": "2026-12-11T01:40:18+00:00",
+      "shift_label": "Pantry packing"
+    },
+    {
+      "id": "HH-580962714601",
+      "volunteer_label": "Demo Morgan",
+      "shift_id": "park-cleanup",
+      "status": "Declined",
+      "created_order": 4,
+      "created_at": "2026-12-11T01:40:19+00:00",
+      "shift_label": "Park cleanup"
+    }
+  ]
+}

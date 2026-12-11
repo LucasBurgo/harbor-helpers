@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-10",
+  "python": "3.12.14",
+  "kind": "AI-executed technical browser QA; not learner play, human peer review, or simulated customer acceptance",
+  "checks": [
+    "Three UI-created Pantry packing requests have generated IDs, Pending review receipts/queue, and reserve zero places.",
+    "Two confirmations update matching receipts and queue, allocate exactly 2/2 places, and clear stale intake feedback.",
+    "Third confirmation rejected with 409 shift_full; Jordan receipt/queue remain Pending review, capacity stays 2/2, complete saved state unchanged.",
+    "Normalized duplicate rejected by server; spaces-only Enter submission shows usable validation and restores label focus; neither adds a record.",
+    "Park cleanup decline saves matching receipt/queue and consumes zero capacity; browser reload preserves all four IDs/statuses and stored state.",
+    "Actual server process stopped and restarted against same temporary SQLite DB; full JSON state is identical. Keyboard Enter retries third confirmation with matching rejection/receipt and retained button focus.",
+    "1280, 390, and 320 CSS-pixel layouts have no horizontal overflow; keyboard saved-receipt access works. No runtime errors, failed requests, or unexpected console/resource errors. Three intentional 409 responses belong to tested rejections."
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900,
+      "viewport": 1280,
+      "client": 1280,
+      "scroll": 1280,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "client": 390,
+      "scroll": 390,
+      "horizontal_overflow": false
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "viewport": 320,
+      "client": 320,
+      "scroll": 320,
+      "horizontal_overflow": false
+    }
+  ],
+  "status": "PASS",
+  "runtime_errors": [],
+  "unexpected_console_errors": [],
+  "expected_rejection_console_count": 3,
+  "failed_requests": [],
+  "expected_409_responses": [
+    {
+      "status": 409,
+      "url": "http://127.0.0.1:44253/api/requests/HH-F5F6728ADBD3/decision"
+    },
+    {
+      "status": 409,
+      "url": "http://127.0.0.1:44253/api/requests"
+    },
+    {
+      "status": 409,
+      "url": "http://127.0.0.1:44253/api/requests/HH-F5F6728ADBD3/decision"
+    }
+  ],
+  "saved_request_ids": [
+    "HH-1F6CC11FEB00",
+    "HH-B92E1894CEB2",
+    "HH-F5F6728ADBD3",
+    "HH-580962714601"
+  ],
+  "database": "Separate temporary synthetic SQLite database, removed after QA",
+  "source_revision": "af5ef9695892137d34e2499e12cd0f46fad72732; app source unchanged, documentation edits excluded from behavior claims"
+}
